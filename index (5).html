@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eFootball Arena Pro | المنصة المتكاملة</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow glow-1" aria-hidden="true"></div>
+  <div class="bg-glow glow-2" aria-hidden="true"></div>
+  <div class="bg-glow glow-3" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EA</div>
+        <div>
+          <h1>eFootball Arena <span>PRO</span></h1>
+          <p>مفاجأتك الجاهزة لـ GitHub Pages • ألوان ناعمة وحركة سلسة</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="التنقل الرئيسي">
+        <button class="nav-btn active" data-tab="tournament">🏆 البطولة والترتيب</button>
+        <button class="nav-btn" data-tab="builder">⚡ تقييم التشكيلة</button>
+        <button class="nav-btn" data-tab="packs">🎁 محاكي البكجات</button>
+        <button class="nav-btn" data-tab="tactics">🧠 محلل الماتشات</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <!-- لوحة الملخص السريع -->
+    <section class="hero-stats">
+      <div class="stat-pill">
+        <span>إجمالي اللاعبين</span>
+        <strong id="statPlayers">0</strong>
+      </div>
+      <div class="stat-pill">
+        <span>مباريات مسجلة</span>
+        <strong id="statMatches">0</strong>
+      </div>
+      <div class="stat-pill">
+        <span>سحبات البكج</span>
+        <strong id="statPulls">0</strong>
+      </div>
+      <div class="stat-pill">
+        <span>ملاحظات تكتيكية</span>
+        <strong id="statNotes">0</strong>
+      </div>
+    </section>
+
+    <!-- 1. البطولة والترتيب -->
+    <section id="tab-tournament" class="tab-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>➕ إضافة لاعب للبطولة</h2>
+          </div>
+          <form id="addPlayerForm" class="form-row">
+            <input type="text" id="playerNameInput" placeholder="اسم اللاعب أو الجيمر تاج..." required />
+            <input type="number" id="playerStrengthInput" min="2500" max="3400" placeholder="القوة (مثال 3160)" value="3150" />
+            <button type="submit" class="btn primary">إضافة</button>
+          </form>
+
+          <hr class="divider" />
+
+          <div class="card-head">
+            <h2>⚽ تسجيل نتيجة مباراة</h2>
+          </div>
+          <form id="addMatchForm" class="stack-form">
+            <div class="match-inputs">
+              <select id="matchHomeSelect" required></select>
+              <input type="number" id="matchHomeScore" min="0" max="30" placeholder="أهداف" required />
+              <span class="vs-badge">VS</span>
+              <input type="number" id="matchAwayScore" min="0" max="30" placeholder="أهداف" required />
+              <select id="matchAwaySelect" required></select>
+            </div>
+            <button type="submit" class="btn accent full">حفظ النتيجة وتحديث الترتيب</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>🏅 جدول الترتيب المباشر</h2>
+            <button type="button" id="resetTournamentBtn" class="btn tiny ghost">تصفير البيانات</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>اللاعب</th>
+                  <th>لعب</th>
+                  <th>فوز</th>
+                  <th>تعادل</th>
+                  <th>خسارة</th>
+                  <th>+/-</th>
+                  <th>نقاط</th>
+                </tr>
+              </thead>
+              <tbody id="standingsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>📜 آخر المباريات المسجلة</h2>
+        </div>
+        <div id="matchesList" class="matches-list"></div>
+      </div>
+    </section>
+
+    <!-- 2. تقييم التشكيلة والمدرب -->
+    <section id="tab-builder" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>⚡ حاسبة تقييم التشكيلة والمدرب</h2>
+          </div>
+          <form id="ratingForm" class="stack-form">
+            <div class="field">
+              <label for="teamName">اسم الفريق أو الحساب</label>
+              <input type="text" id="teamName" placeholder="مثال: CARLOxM10" value="CARLOxM10" required />
+            </div>
+            <div class="grid-2-inner">
+              <div class="field">
+                <label for="teamStrength">قوة التشكيلة (Team Strength)</label>
+                <input type="number" id="teamStrength" min="2400" max="3400" value="3160" required />
+              </div>
+              <div class="field">
+                <label for="managerStyle">أسلوب المدرب</label>
+                <select id="managerStyle">
+                  <option value="qc">Quick Counter</option>
+                  <option value="lbc">Long Ball Counter</option>
+                  <option value="poss">Possession Game</option>
+                  <option value="ow">Out Wide</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2-inner">
+              <div class="field">
+                <label for="squadAttack">تقييم الهجوم (من 100)</label>
+                <input type="number" id="squadAttack" min="50" max="100" value="94" />
+              </div>
+              <div class="field">
+                <label for="squadMid">تقييم الوسط (من 100)</label>
+                <input type="number" id="squadMid" min="50" max="100" value="91" />
+              </div>
+            </div>
+            <div class="grid-2-inner">
+              <div class="field">
+                <label for="squadDef">تقييم الدفاع (من 100)</label>
+                <input type="number" id="squadDef" min="50" max="100" value="90" />
+              </div>
+              <div class="field">
+                <label for="squadGk">تقييم الحارس (من 100)</label>
+                <input type="number" id="squadGk" min="50" max="100" value="92" />
+              </div>
+            </div>
+            <button type="submit" class="btn primary full">احسب التقييم النهائي</button>
+          </form>
+        </div>
+
+        <div class="card rating-card-preview" id="ratingResultCard">
+          <div class="card-head">
+            <h2>🃏 بطاقة التقييم النهائية</h2>
+            <span class="badge-tag" id="ratingTierTag">ELITE</span>
+          </div>
+          <div class="fifa-card">
+            <div class="fifa-top">
+              <div>
+                <div class="fifa-score" id="ratingOverallScore">93</div>
+                <div class="fifa-label">OVR</div>
+              </div>
+              <div class="fifa-meta">
+                <strong id="ratingTeamTitle">CARLOxM10</strong>
+                <span id="ratingStyleText">Quick Counter</span>
+                <small id="ratingStrengthText">قوة الفريق: 3160</small>
+              </div>
+            </div>
+            <div class="fifa-bars" id="ratingBars"></div>
+          </div>
+          <div class="advice-box" id="ratingAdviceBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. محاكي البكجات -->
+    <section id="tab-packs" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>🎁 محاكي سحب البكجات (للمتعة فقط)</h2>
+          </div>
+          <p class="muted-text">
+            يحاكي احتمالات السحب بشكل ترفيهي داخل المتصفح فقط دون أي اتصال بحسابك أو باللعبة.
+          </p>
+          <div class="pack-actions">
+            <button type="button" id="pullOneBtn" class="btn primary">سحب واحد (100 كوين افتراضي)</button>
+            <button type="button" id="pullFiveBtn" class="btn accent">سحب 5 مرات (500 كوين)</button>
+            <button type="button" id="clearPacksBtn" class="btn ghost">مسح السجل</button>
+          </div>
+          <div id="packPullStage" class="pack-stage">
+            اضغط على زر السحب لبدء التجربة!
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>📦 سجل أفضل السحبات</h2>
+          </div>
+          <div id="packHistoryList" class="pack-history"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. محلل الماتشات -->
+    <section id="tab-tactics" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>🧠 سجل تكتيكات وملاحظات ما بعد الماتش</h2>
+          </div>
+          <form id="tacticForm" class="stack-form">
+            <div class="field">
+              <label for="tacticOpponent">المنافس أو نوع الماتش</label>
+              <input type="text" id="tacticOpponent" placeholder="مثال: نصف نهائي ضد صديق" required />
+            </div>
+            <div class="grid-2-inner">
+              <div class="field">
+                <label for="tacticResult">النتيجة</label>
+                <select id="tacticResult">
+                  <option value="win">فوز</option>
+                  <option value="draw">تعادل</option>
+                  <option value="loss">خسارة</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="tacticReason">أهم سبب مؤثر</label>
+                <select id="tacticReason">
+                  <option value="مرتدات سريعة">مرتدات سريعة</option>
+                  <option value="ضغط عالي">ضغط عالي</option>
+                  <option value="أخطاء دفاعية">أخطاء دفاعية</option>
+                  <option value="إنهاء الهجمات">إنهاء الهجمات</option>
+                  <option value="كرات ثابتة">كرات ثابتة</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="tacticNote">ملاحظتك لتحسين الماتش الجاي</label>
+              <textarea id="tacticNote" rows="3" placeholder="مثال: أحتاج أحتفظ بالكرة أكتر في وسط الملعب..."></textarea>
+            </div>
+            <button type="submit" class="btn primary full">حفظ الملاحظة</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>📈 تحليل سريع لآخر الملاحظات</h2>
+            <button type="button" id="clearTacticsBtn" class="btn tiny ghost">مسح الكل</button>
+          </div>
+          <div id="tacticSummary" class="advice-box"></div>
+          <div id="tacticsList" class="tactics-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>eFootball Arena Pro • يعمل 100% محلياً داخل المتصفح ومجهز للرفع المباشر على GitHub Pages</p>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
